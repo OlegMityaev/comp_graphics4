@@ -1,0 +1,576 @@
+\documentclass[a4paper, final, 14pt]{extarticle}
+\usepackage{longtable}
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[pageanchor, pdftex, unicode]{hyperref}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage[left=2cm, top=2cm, right=2cm, bottom=2cm, footskip=10mm]{geometry}
+\usepackage{ragged2e} %для растягивания по ширине
+\usepackage{caption}
+\usepackage{setspace} %для межстрочного интервала
+\usepackage{moreverb} %для работы с листингами
+\usepackage{indentfirst} % для абзацного отступа
+\usepackage{moreverb} %для печати в листинге исходного кода программ
+\renewcommand\verbatimtabsize{4\relax}
+\renewcommand\listingoffset{0.2cm} %отступ от номеров строк в листинге
+\renewcommand{\arraystretch}{1.4} % изменяю высоту строки в таблице
+\usepackage[font=small, singlelinecheck=false, justification=centering, format=plain, labelsep=period]{caption} %для настройки заголовка таблицы
+\usepackage{listings} %листинги
+\usepackage{color} % цвета
+\usepackage{hyperref}% для гиперссылок
+\usepackage{enumitem} %для перечислений
+\usepackage{nccmath}
+\usepackage{listings}
+\usepackage{wrapfig}
+\DeclareCaptionFont{white}{\color{white}} %% это сделает текст заголовка белым
+%% код ниже нарисует серую рамочку вокруг заголовка кода.
+\DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\textwidth}{#1#2#3}}}
+\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white}
+
+\renewcommand{\arraystretch}{1.7}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,      
+	urlcolor=cyan,
+	pdfpagemode=FullScreen,
+}
+
+\urlstyle{same}
+\parindent=24pt % абзацный отступ
+
+% подгружаемые языки — подробнее в документации listings (это всё для листингов)
+\lstloadlanguages{ [LaTeX] TeX}
+% включаем кириллицу и добавляем кое−какие опции
+\lstset{language =[LaTeX] TeX, % выбираем язык по умолчанию
+	extendedchars=true , % включаем не латиницу
+	escapechar = | , % |«выпадаем» в LATEX|
+	frame=tb , % рамка сверху и снизу
+	commentstyle=\itshape , % шрифт для комментариев
+	%stringstyle =\bfseries,
+        basicstyle=\tiny} % шрифт для строк
+\lstset{
+  literate={а}{{\selectfont\char224}}1
+           {б}{{\selectfont\char225}}1
+           {в}{{\selectfont\char226}}1
+           {г}{{\selectfont\char227}}1
+           {д}{{\selectfont\char228}}1
+           {е}{{\selectfont\char229}}1
+           {ё}{{\"e}}1
+           {ж}{{\selectfont\char230}}1
+           {з}{{\selectfont\char231}}1
+           {и}{{\selectfont\char232}}1
+           {й}{{\selectfont\char233}}1
+           {к}{{\selectfont\char234}}1
+           {л}{{\selectfont\char235}}1
+           {м}{{\selectfont\char236}}1
+           {н}{{\selectfont\char237}}1
+           {о}{{\selectfont\char238}}1
+           {п}{{\selectfont\char239}}1
+           {р}{{\selectfont\char240}}1
+           {с}{{\selectfont\char241}}1
+           {т}{{\selectfont\char242}}1
+           {у}{{\selectfont\char243}}1
+           {ф}{{\selectfont\char244}}1
+           {х}{{\selectfont\char245}}1
+           {ц}{{\selectfont\char246}}1
+           {ч}{{\selectfont\char247}}1
+           {ш}{{\selectfont\char248}}1
+           {щ}{{\selectfont\char249}}1
+           {ъ}{{\selectfont\char250}}1
+           {ы}{{\selectfont\char251}}1
+           {ь}{{\selectfont\char252}}1
+           {э}{{\selectfont\char253}}1
+           {ю}{{\selectfont\char254}}1
+           {я}{{\selectfont\char255}}1
+           {А}{{\selectfont\char192}}1
+           {Б}{{\selectfont\char193}}1
+           {В}{{\selectfont\char194}}1
+           {Г}{{\selectfont\char195}}1
+           {Д}{{\selectfont\char196}}1
+           {Е}{{\selectfont\char197}}1
+           {Ё}{{\"E}}1
+           {Ж}{{\selectfont\char198}}1
+           {З}{{\selectfont\char199}}1
+           {И}{{\selectfont\char200}}1
+           {Й}{{\selectfont\char201}}1
+           {К}{{\selectfont\char202}}1
+           {Л}{{\selectfont\char203}}1
+           {М}{{\selectfont\char204}}1
+           {Н}{{\selectfont\char205}}1
+           {О}{{\selectfont\char206}}1
+           {П}{{\selectfont\char207}}1
+           {Р}{{\selectfont\char208}}1
+           {С}{{\selectfont\char209}}1
+           {Т}{{\selectfont\char210}}1
+           {У}{{\selectfont\char211}}1
+           {Ф}{{\selectfont\char212}}1
+           {Х}{{\selectfont\char213}}1
+           {Ц}{{\selectfont\char214}}1
+           {Ч}{{\selectfont\char215}}1
+           {Ш}{{\selectfont\char216}}1
+           {Щ}{{\selectfont\char217}}1
+           {Ъ}{{\selectfont\char218}}1
+           {Ы}{{\selectfont\char219}}1
+           {Ь}{{\selectfont\char220}}1
+           {Э}{{\selectfont\char221}}1
+           {Ю}{{\selectfont\char222}}1
+           {Я}{{\selectfont\char223}}1
+}
+\textheight=24cm % высота текста
+\textwidth=16cm % ширина текста
+\oddsidemargin=0pt % отступ от левого края
+\topmargin=-1.5cm % отступ от верх края
+\parindent=24pt % абзацный отступ
+\parskip=5pt % интервал между абзацами
+\tolerance=2000 % терпимость к "жидким" строкам
+\flushbottom % выравнивание высоты страниц
+\addto\captionsrussian{\def\refname{Список использованной литературы}}
+\begin{document} % начало документа
+\lstset{ 
+    language=C++,                 % выбор языка для подсветки
+    basicstyle=\small\sffamily, % размер и начертание шрифта
+    numbers=left,               % где поставить нумерацию строк
+    numberstyle=\tiny,           % размер шрифта для номеров
+    stepnumber=1,                   % шаг между двумя номерами
+    numbersep=5pt,                % отступ номеров строк
+    backgroundcolor=\color{white}, % цвет фона
+    showspaces=false,            
+    showstringspaces=false,      
+    showtabs=false,             
+    frame=single,              % рамка
+    tabsize=2,                 % размер табуляции
+    captionpos=t,              % позиция заголовка
+    breaklines=true,           % автоматически переносить строки
+    breakatwhitespace=false, 
+    escapeinside={\%*}{*)}   
+}
+
+	
+\renewcommand{\theenumii}{\arabic{enumi}.\arabic{enumii}} % вложенные списки
+\renewcommand{\labelenumii}{\theenumii} 							  
+\renewcommand{\theenumiii}{\theenumii.\arabic{enumiii}}
+\renewcommand{\labelenumiii}{\theenumiii}
+
+
+	
+\thispagestyle{empty}
+\begin{center}
+	    \normalsize{МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ\\
+		федеральное государственное автономное образовательное учреждение высшего образования «Санкт-Петербургский политехнический университет Петра Великого»\\}
+		\normalsize{Институт компьютерных наук и кибербезопасности}\\ 
+		\normalsize{Высшая школа технологий искусственного интеллекта}\\
+		\vspace{95pt}
+		\large {Отчет о выполнении лабораторной работы №4}\\
+		\large {по дисциплине <<Алгоритмические основы компьютерной графики>>}\\
+		\large {на тему <<Основы работы с физическим движком Unigine>>}\\
+            \large {Вариант 11}
+\end{center}
+
+\vspace{2cm}
+\begin{tabular}{lrrl}
+    \!\!\!Студент, & \hspace{2cm} & & \\
+    \!\!\!группы 5130201/30101 & \hspace{2.5cm} & \underline{\hspace{3cm}} &Митяев О. И. \\\\
+    \vspace{-1cm}
+    \!\!\!Преподаватель & \hspace{2.5cm} & \\ & \hspace{2cm} & \underline{\hspace{3cm}} &  Курочкин М. А. \\\\
+    &&\hspace{4cm}
+\end{tabular}
+
+\begin{flushright}
+    <<\underline{\hspace{1cm}}>>\underline{\hspace{2.5cm}} 2026 г.
+\end{flushright}
+
+\vspace{1.5cm}
+\begin{center} \small{Санкт-Петербург, 2026} \end{center}
+\newpage
+{
+\singlespacing
+\small
+\tableofcontents
+}
+\newpage
+
+% ==================== ВВЕДЕНИЕ ====================
+\section*{Введение}
+\addcontentsline{toc}{section}{Введение}
+
+Цель данной лабораторной работы --- изучение базовых принципов работы с 3D-движком UNIGINE, настройка физических свойств объектов, а также создание интерактивных сцен, демонстрирующих гравитацию, столкновения и плавучесть.
+
+Для выполнения работы были использованы 3D-модели объектов, импортированные из программы Blender 3D: шоколадный батончик Mars, бургер (состоящий из нижней булочки, котлеты и верхней булочки) и стеклянная бутылка. Каждому объекту назначались соответствующие физические параметры — масса, плотность, форма коллизии, коэффициенты трения и упругости, что позволило организовать реалистичное взаимодействие объектов в виртуальной среде.
+
+Основные задачи лабораторной работы:
+\begin{itemize}
+    \item Подготовка 3D-моделей в Blender (настройка масштаба, применение трансформаций, запекание карт нормалей).
+    \item Импорт моделей в формате FBX в UNIGINE Editor.
+    \item Создание и настройка графовых материалов (Material Graph) для объектов.
+    \item Назначение физических тел (Rigid Body) и форм коллизии (ShapeBox, Cylinder, Capsule).
+    \item Настройка видеорендеринга симуляции (Tracker, Video Grabber) и склейка кадров.
+    \item Создание сцены с падением объектов на твёрдую поверхность.
+    \item Создание сцены с падением объектов в воду с учётом плавучести и визуальных эффектов (брызги, волны).
+\end{itemize}
+
+Были разработаны две сцены:
+\begin{itemize}
+    \item Сцена 1: падение объектов на твёрдую плоскость --- демонстрирует гравитацию, отскок и столкновение сложных составных тел (бургер).
+    \item Сцена 2: падение объектов в воду --- демонстрирует выталкивающую силу Архимеда, различное поведение тел с разной плотностью, а также визуальные эффекты воды.
+\end{itemize}
+
+\newpage
+\section{Теоретические основы}
+
+UNIGINE — профессиональный высокопроизводительный 3D-движок, предоставляющий полноценный графический интерфейс для построения сцен, настройки физики и управления ресурсами проекта. 
+
+Ключевые компоненты, используемые в данной работе:
+\begin{itemize}
+    \item \textbf{Parameters Panel} — панель настройки свойств выбранного узла (вкладки Node, Mesh, Physics).
+    \item \textbf{Asset Browser} — менеджер ресурсов проекта.
+    \item \textbf{Material Graph} — визуальный редактор для создания сложных материалов на основе нод.
+    \item \textbf{Tracker} и \textbf{Video Grabber} — инструменты для анимации параметров и покадрового рендеринга видео.
+\end{itemize}
+
+\subsection{Узлы (Nodes) и Объекты (Objects)}
+В UNIGINE базовым элементом управления иерархией сцены является Узел (Node). Объекты (Object) являются частным случаем узлов, обладающим визуальным отображением. Только объекты могут иметь геометрическую форму, материалы и участвовать в физической симуляции через назначение Rigid Body и коллизионных форм.
+
+\subsection{Материалы и Текстуры}
+Визуальное представление объекта задаётся мешем (Mesh) и его поверхностями (Surfaces). 
+Материалы (Materials) отвечают за алгоритмы рендеринга. В данной работе применялись графовые материалы, позволяющие гибко настраивать базовый цвет (Albedo), матовость (Roughness), внутреннее рассеяние (Subsurface Scattering) и микрорельеф (Normal Map).
+
+\subsection{Физика и коллизии}
+Для обнаружения столкновений между объектами используются упрощённые геометрические формы — коллизионные формы (Collision Shapes), такие как Box, Cylinder, Capsule. Параметры коллизионной формы определяют физическое поведение:
+\begin{itemize}
+    \item \textbf{Mass} — масса объекта в килограммах.
+    \item \textbf{Density} — плотность материала (1.0 соответствует плотности воды 1000 кг/м$^3$).
+    \item \textbf{Friction} — коэффициент трения, сопротивление скольжению.
+    \item \textbf{Restitution} — коэффициент упругости, определяющий отскок.
+    \item \textbf{Damping} — линейное и угловое торможение (имитация сопротивления среды).
+\end{itemize}
+
+\newpage
+\section{Подготовка 3D-моделей и импорт в UNIGINE}
+
+При импорте 3D-моделей (батончик Mars, бургер, бутылка) из Blender в UNIGINE принципиально важно соблюдать правильный масштаб и центровку опорной точки (Pivot Point), так как физический движок UNIGINE чувствителен к масштабу узлов (Scale должен быть равен 1.0).
+
+В программе Blender были выполнены следующие действия:
+\begin{enumerate}
+    \item Модели были приведены к реальным размерам (например, длина батончика 0.085 м).
+    \item Для каждого объекта центр масс был установлен в геометрический центр (\textbf{Origin to Geometry}).
+    \item Применены все трансформации масштаба и вращения (\textbf{Apply Scale / Rotation}).
+    \item Модели экспортированы в формат FBX с параметром \textbf{Apply Scalings: FBX All}.
+\end{enumerate}
+
+В случае бургера, состоящего из трёх частей (нижняя булочка, котлета с соусом, верхняя булочка), объекты не объединялись, чтобы в UNIGINE они могли разваливаться при ударе. Бутылка и этикетка были объединены в один меш с двумя разными материалами.
+
+Импорт FBX файлов в UNIGINE сопровождался включением опции \textbf{Repivot to Center} и отключением \textbf{Merge Static Meshes} (для бургера), а также установкой \textbf{Scale Factor} в значение 100 при необходимости коррекции масштаба для физического движка.
+
+\newpage
+\section{Настройка материалов}
+
+Поскольку базовые цвета и свойства из Blender не всегда переносятся корректно, материалы воссоздавались в UNIGINE с использованием \textbf{Material Graph}.
+
+\subsection{Материал батончика Mars}
+В Blender была подготовлена текстура шума (пористости) и запечена в карту нормалей. Для этого использовался движок \textbf{Cycles}, создана новая текстура \texttt{chocolate\_n} (32-bit Float, Non-Color) и выполнено запекание типа \textbf{Normal}.
+
+В UNIGINE создан графовый материал \texttt{mat\_mars}:
+\begin{itemize}
+    \item \textbf{Base Color}: Задан нодой \texttt{float 3} (HEX: \#3F2000), подключенной к \texttt{Albedo}.
+    \item \textbf{Roughness}: \texttt{Constant} со значением 0.45.
+    \item \textbf{Subsurface Scattering}: Имитирует просвечивание шоколада. Нода цвета умножалась (\texttt{Multiply}) на силу 0.05 и подавалась на вход \texttt{Translucent}.
+    \item \textbf{Normal}: Запеченная карта нормалей \texttt{mars\_n.png} подключена через ноду \texttt{Sample Texture} к пину \texttt{Normal Tangent Space}.
+\end{itemize}
+
+Настройка графого материала батончика представлена на \autoref{fig:mars_mat}.
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{mat_mars_res.png}
+	\caption{Настройка графового материала батончика}
+	\label{fig:mars_mat}
+\end{figure}
+
+\subsection{Материалы бургера}
+Бургер состоит из трёх основных компонентов, для каждого из которых был создан уникальный графовый материал.
+
+\textbf{Нижняя булочка:}
+Внешний слой задаётся базовым цветом (\texttt{float 3} с HEX \texttt{\#8B5613}), подключенным к \texttt{Albedo}, а \texttt{Roughness} установлен равным 0.8.
+Для мякиша и поджаристых пятен использовалась текстура шума: два цвета (\texttt{\#A95C00} и \texttt{\#7B3900}) смешивались через ноду \texttt{Lerp}. В качестве коэффициента смешивания применялся выход ноды \texttt{Smoothstep} (с параметрами \texttt{Minimum = 0.4}, \texttt{Maximum = 0.6}), на вход которой подавался красный канал (\texttt{x}) шума \texttt{noise\_smooth\_vector512.texture}. Масштаб шума настраивался умножением \texttt{Vertex UV 0} на 10. Тот же шум использовался для генерации рельефа через ноду \texttt{Normal From Texture} с высотой (\texttt{height}) 0.01--0.02 м.
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{bootum_bun_texture.png}
+	\caption{Граф материала нижней булочки}
+	\label{fig:bottom_bun_mat}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{bun_inside_texture.png}
+	\caption{Текстура внутренней части булочки}
+	\label{fig:bun_inside}
+\end{figure}
+
+\textbf{Котлета (\texttt{mat\_nugget}):}
+Для панировки котлеты масштаб текстуры шума был увеличен (умножение \texttt{UV} на 15).
+\begin{itemize}
+    \item \textbf{Albedo}: Создан градиент от золотистого (\texttt{\#D08E20}) до темно-коричневого (\texttt{\#5A2D0C}) через ноды \texttt{Lerp} и \texttt{Smoothstep} (Min 0.3, Max 0.7).
+    \item \textbf{Roughness}: Для имитации маслянистых и сухих участков использована нода \texttt{Lerp} между значениями 0.3 и 0.8.
+    \item \textbf{Normal}: Рельеф сгенерирован нодой \texttt{Normal From Texture} с \texttt{Height = 0.03--0.05} для создания выраженной грубой текстуры.
+    \item \textbf{Subsurface Scattering}: Имитация просвечивания куриного мяса достигалась заданием базового цвета \texttt{\#F8A985}, умноженного на интенсивность 0.2, который подключался к пину \texttt{Translucent}.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{nuggets_texture.png}
+	\caption{Граф материала котлеты}
+	\label{fig:nugget_mat_graph}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.5\textwidth]{nug_res.png}
+	\caption{Результат настройки материала котлеты}
+	\label{fig:nugget_mat}
+\end{figure}
+
+\textbf{Верхняя булочка (\texttt{top\_bun}):}
+Масштаб шума установлен крупнее (умножение \texttt{UV} на 5-8). Цвет корочки формировался через \texttt{Lerp} между цветами \texttt{\#A04C00} и \texttt{\#863E01}. 
+Поскольку верхняя булочка смазана маслом, ей был задан более сильный блеск (\texttt{Roughness = 0.4}). Рельеф настраивался минимальным значением \texttt{height = 0.0001} в \texttt{Normal From Texture}.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{top_bun_texture.png}
+	\caption{Граф материала верхней булочки}
+	\label{fig:top_bun_mat}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{burger_result.png}
+	\caption{Итоговый результат настройки материалов бургера}
+	\label{fig:burger_res}
+\end{figure}
+
+\subsection{Материал стеклянной бутылки}
+Для бутылки настроен материал с физически корректным преломлением света (Refraction):
+\begin{itemize}
+    \item Мелкая зернистость поверхности достигнута умножением \texttt{Vertex UV 0} на 100 и подачей в текстуру шума и \texttt{Normal From Height Texture}.
+    \item Преломление настроено через ноду \texttt{Refraction Screen UV Offset For Thick Objects} (\texttt{IOR} = 1.35, \texttt{Ray Length} = 0.05).
+    \item Эффект Френеля (\texttt{Fresnel}) подключен к каналу \texttt{Opacity}, делая края бутылки более плотными.
+    \item \texttt{Roughness} = 0.05, \texttt{Specular} = 1.0.
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.5\textwidth]{bottle_result.png}
+	\caption{Результат настройки стекла бутылки}
+	\label{fig:bottle_mat}
+\end{figure}
+
+\newpage
+\section{Настройка физических свойств объектов}
+
+Для включения физической симуляции всем падающим объектам во вкладке \textbf{Node} задавался параметр Mobility = \textbf{Dynamic}, а во вкладке \textbf{Physics} выбирался тип тела \textbf{Rigid}. Также включались флаги \textbf{Gravity} (подчинение гравитации), \textbf{Freezable} (заморозка вычислений при остановке) и \textbf{Shape-Based} (автоматический расчёт инерции по геометрии формы коллизии).
+
+\subsection{Настройка плоскости (пола)}
+Основанием для симуляции служит статичная плоскость (Plane). 
+В панели \textbf{Physics} задан тип тела \textbf{Rigid}, активирован чекбокс \textbf{Immovable} (неподвижный объект). В разделе \textbf{Shapes} добавлена коллизионная форма \textbf{Box}.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.5\textwidth]{plane_physics_rigid_immovable.png}
+	\caption{Настройка статичного тела пола}
+	\label{fig:plane_phys}
+\end{figure}
+
+
+\subsection{Физика батончика Mars}
+Батончик представляет собой плотный вязкий материал, не склонный к сильным отскокам. 
+Для него была создана коллизионная форма \textbf{ShapeBox}, размеры которой подогнаны под габариты визуальной модели.
+Физические параметры:
+\begin{itemize}
+    \item \textbf{Mass}: $\approx$ 0.04 кг.
+    \item \textbf{Density}: 1.3 (тяжелее воды).
+    \item \textbf{Friction}: 0.8 (высокое сцепление, чтобы объект не скользил по полу).
+    \item \textbf{Restitution}: 0.0 (минимальная упругость для имитации глухого удара).
+    \item \textbf{Linear Damping}: 0.2, \textbf{Angular Damping}: 0.5 (для имитации сопротивления воздуха при падении).
+\end{itemize}
+Параметры Body для батончика представлены на \autoref{fig:mars_body}. 
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\textwidth]{mars_phys_body.png}
+	\caption{Параметры Body для батончика}
+	\label{fig:mars_body}
+\end{figure}
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\textwidth]{mars_phys_shape.png}
+	\caption{Параметры формы коллизии батончика}
+	\label{fig:mars_shape}
+\end{figure}
+
+Для устранения эффекта проваливания объекта сквозь пол при высоких скоростях (\textit{tunneling}), а также для предотвращения микро-дрожаний, в глобальных настройках (\textbf{Settings $\rightarrow$ Physics}) параметр \textbf{Substeps} был увеличен до 4, а \textbf{Penetration Tolerance} уменьшен до 0.001. Также были снижены пороги засыпания (\textbf{Linear/Angular Sleep}), чтобы объект быстрее переходил в состояние покоя.
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{global_physics_settings.png}
+	\caption{Глобальные настройки физического движка}
+	\label{fig:global_phys}
+\end{figure}
+
+\subsection{Физика бургера (составной объект)}
+Для того чтобы бургер реалистично разлетался на компоненты при ударе, физические параметры были настроены для каждого элемента отдельно. Использование формы \textbf{Convex Hull} приводило к нестабильности (проникновение коллизий друг в друга), поэтому для булочек и котлеты использовались примитивы \textbf{Cylinder} и \textbf{Capsule}.
+
+Параметры составных частей:
+\begin{itemize}
+    \item \textbf{Нижняя булка}: Форма \textbf{Cylinder} или \textbf{Capsule}. Mass $\approx$ 0.05 кг, Density = 0.4. \textbf{Friction} = 0.8 (для сцепления с полом), \textbf{Restitution} = 0.1.
+    \item \textbf{Котлета}: Форма \textbf{Cylinder}. Mass $\approx$ 0.15 кг, Density = 1.05. \textbf{Friction} = 0.6, \textbf{Restitution} = 0.05.
+    \item \textbf{Верхняя булка}: Форма \textbf{Capsule}. Mass $\approx$ 0.05 кг, Density = 0.35. \textbf{Friction} = 0.7, \textbf{Restitution} = 0.1.
+\end{itemize}
+
+Всем элементам бургера было назначено линейное и угловое торможение (\textbf{Linear Damping} = 0.5, \textbf{Angular Damping} = 0.8), чтобы части быстро теряли энергию после разлёта. Зазор коллизии (\textbf{Margin}) был установлен в 0.001 для минимизации пустых пространств между слоями. Части бургера были размещены с минимальным воздушным зазором (1--2 мм), чтобы избежать физического взрыва при старте сцены.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{bottom_bun_phys_shape.png}
+	\caption{Форма коллизии нижней булочки}
+	\label{fig:bottom_bun_shape}
+\end{figure}
+\newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{nugets_phys_shape.png}
+	\caption{Форма коллизии котлеты}
+	\label{fig:patty_shape}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{top_bun_phys_shape.png}
+	\caption{Форма коллизии верхней булочки}
+	\label{fig:top_bun_shape}
+\end{figure}
+
+\subsection{Физика стеклянной бутылки}
+Стеклянная бутылка настроена с использованием составной формы из двух \textbf{Cylinder} (один для основания, второй для горлышка). 
+Стекло --- тяжёлый, гладкий и упругий материал.
+Параметры бутылки:
+\begin{itemize}
+    \item \textbf{Mass}: $\approx$ 0.5--0.7 кг.
+    \item \textbf{Density}: 2.5.
+    \item \textbf{Friction}: 0.2--0.3 (хорошо скользит).
+    \item \textbf{Restitution}: 0.3 (упругий звонкий отскок).
+    \item \textbf{Linear Damping}: 0.2, \textbf{Angular Damping}: 0.8 (предотвращает бесконечное качение бутылки по поверхности).
+\end{itemize}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{bottle_phys_shape.png}
+	\caption{Настройка физики и коллизий бутылки}
+	\label{fig:bottle_shape}
+\end{figure}
+
+\newpage
+\section{Рендеринг симуляции и физическая вода}
+
+\subsection{Захват видео (Video Grabber и Tracker)}
+Для рендеринга плавного видео (60 FPS) использовался инструмент \textbf{Video Grabber}. Чтобы физическая симуляция запускалась синхронно с началом рендеринга, был создан сценарий в \textbf{Tracker}.
+Был добавлен параметр \texttt{game.enabled} с двумя ключами: 
+\begin{itemize}
+    \item Кадр 0.000: \texttt{Value = 0} (симуляция отключена).
+    \item Кадр 0.100: \texttt{Value = 1} (симуляция включена).
+\end{itemize}
+Полученная секвенция PNG-кадров объединялась в видеофайл с помощью утилиты FFmpeg:
+\begin{lstlisting}[language=bash]
+ffmpeg -start_number 118 -framerate 60 -i frame_%03d.png -c:v libx264 -pix_fmt yuv420p output.mp4
+\end{lstlisting}
+
+\subsection{Падение в воду}
+Во второй сцене статичный пол был заменен на воду (\textbf{Global Water} для визуализации и \textbf{Physical Water} для физики). 
+
+Согласно закону Архимеда, поведение объектов зависело от их плотности (Density), заданной в Shape:
+\begin{itemize}
+    \item Бутылка (Density 2.5) и котлета (1.05) погружаются на дно.
+    \item Батончик (1.3) тонет.
+    \item Булочки (0.35 - 0.4) плавают на поверхности воды.
+\end{itemize}
+
+Для визуальных эффектов использовался аддон \textbf{UNIGINE VFX Library}. В момент касания объектов поверхности воды через \textbf{Tracker} (параметр \texttt{node.enabled}) активировались ноды частиц (\texttt{water\_splash}, \texttt{water\_drops}) и декали (\textbf{DecalOrtho}) для имитации брызг и кругов на воде. \newpage
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fallen.png}
+	\caption{Результат: объекты в сцене (до падения в воду)}
+	\label{fig:water_scene}
+\end{figure}
+
+\newpage
+\section{Результаты работы}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{objects_and_plane.png}
+	\caption{Сцена падения объектов на статичную плоскость}
+	\label{fig:result_plane}
+\end{figure}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{buns_floating.png}
+	\caption{Объекты на поверхности воды (плавают в соответствии с плотностью)}
+	\label{fig:floating}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{drown.png}
+	\caption{Оседание тяжёлых объектов на дно водоёма}
+	\label{fig:drowning}
+\end{figure}
+
+На симуляции физики зафиксировано корректное физическое взаимодействие: бургер эффектно разлетается на компоненты при ударе о поверхность, бутылка отскакивает и катится благодаря правильным цилиндрическим коллизиям и низкому трению, а батончик совершает глухой удар без отскока. В водной сцене объекты ведут себя в строгом соответствии с их плотностью (лёгкие булочки всплывают, а плотные компоненты тонут).
+
+\newpage
+\section*{Заключение}
+\addcontentsline{toc}{section}{Заключение}
+
+В ходе выполнения лабораторной работы были успешно освоены базовые принципы работы с 3D-движком UNIGINE и его физической подсистемой. Были выполнены все поставленные задачи:
+\begin{itemize}
+    \item Осуществлена подготовка и корректный импорт 3D-моделей из Blender с настройкой масштабов и центров масс.
+    \item Созданы сложные графовые материалы для батончика, бургера и стеклянной бутылки, включая запекание нормалей и процедурную генерацию рельефа.
+    \item Настроена физика твёрдых тел (Rigid Body) с использованием различных коллизионных форм (ShapeBox, Cylinder, Capsule). Вычислены и применены реальные физические параметры: масса, плотность, коэффициенты трения и упругости.
+    \item Освоены инструменты Tracker и Video Grabber для синхронизации симуляции и качественного рендеринга видеороликов.
+    \item Разработана сцена с физической водой (Physical Water) и визуальными эффектами брызг из VFX-аддона, демонстрирующая действие закона Архимеда.
+\end{itemize}
+
+Полученные результаты симуляции полностью соответствуют законам классической механики.
+
+\newpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Список литературы}
+
+\bibitem{unigine_docs}
+UNIGINE documentation: \url{https://developer.unigine.com/en/docs/latest/} (дата обращения: 18.05.2026).
+\bibitem{blender_docs}
+Blender 3D Manual: \url{https://docs.blender.org/manual/en/latest/} (дата обращения: 18.05.2026).
+
+\end{thebibliography}
+
+\end{document}
